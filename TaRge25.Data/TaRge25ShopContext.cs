@@ -1,8 +1,6 @@
 ﻿using TaRge25Shop.Core.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;
-using TaRge25Shop.Core.Domain;
 
 namespace TaRge25Shop.Data
 {

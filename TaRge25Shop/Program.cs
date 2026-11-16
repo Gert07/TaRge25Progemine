@@ -2,6 +2,8 @@ using TaRge25Shop.Core.ServiceInterface;
 using TaRge25Shop.ApplicationServices.Services;
 using TaRge25Shop.Data;
 using Microsoft.EntityFrameworkCore;
+using TaRge25Shop.Core.Domain;
+using Microsoft.AspNetCore.Identity;
 
 
 namespace TaRge25Shop
@@ -25,6 +27,10 @@ namespace TaRge25Shop
             builder.Services.AddHttpClient<ICocktailServices, CocktailServices>(client =>
                 client.Timeout = TimeSpan.FromSeconds(15));
 
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+                .AddEntityFrameworkStores<TaRge25ShopContext>()
+                .AddDefaultTokenProviders();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -40,6 +46,7 @@ namespace TaRge25Shop
             app.UseStaticFiles();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

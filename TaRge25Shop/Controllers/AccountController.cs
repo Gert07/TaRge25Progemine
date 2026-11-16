@@ -28,6 +28,13 @@ namespace TaRge25Shop.Controllers
 
         [HttpGet]
         [AllowAnonymous]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
         public IActionResult Register()
         {
             return View();
@@ -49,7 +56,7 @@ namespace TaRge25Shop.Controllers
 
                 var result = await _userManager.CreateAsync(user, vm.Password);
 
-                if (result.Succeede)
+                if (result.Succeeded)
                 {
                     var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
 
@@ -69,7 +76,7 @@ namespace TaRge25Shop.Controllers
                         return RedirectToAction("ListUsers", "Administration");
                     }
 
-                    _emailServices.SendEmailWithToken(newsignup, token);
+                    _emailServices.SendEmailWithToken(newsignup);
                     List<string> errordatas =
                         [
                         "Area", "Accounts",
@@ -83,7 +90,7 @@ namespace TaRge25Shop.Controllers
                     ViewBag.ErrorTitle = "Registration Successful";
                     ViewBag.ErrorMessage = "Please check your email to confirm your account.";
 
-                    return View("ConfirmationEmailMessage")
+                    return View("ConfirmationEmailMessage");
                 }
 
                 foreach (var error in result.Errors)
@@ -92,7 +99,37 @@ namespace TaRge25Shop.Controllers
                 }
             }
             // If we got this far, something failed; redisplay the form
-            return View(model);
+            return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> ConfirmEmail(string UserId, string Token)
+        {
+            if (UserId == null || Token == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            //otsib ülesse kasutaja ID järgi
+            var user = await _userManager.FindByIdAsync(UserId);
+            if (user == null)
+            {
+                ViewBag.ErrorMessage = $"User ID {UserId} is invalid";
+                return View("NotFound");
+            }
+
+            var result = await _userManager.ConfirmEmailAsync(user, Token);
+            List<string> errordatas =
+                [
+                "Area", "Accounts",
+                "Issue", "Success",
+                "StatusMessage", "Email Confirmation Success",
+                "ActedOn", $"{user.Email}",
+                "ConfirmedEmailData", $"{user.Email}\n{user.City}\n[password hidden]\n[password hidden]"
+                ];
+            return null; //ajutine
+            // teha vaade
         }
     }
 }
