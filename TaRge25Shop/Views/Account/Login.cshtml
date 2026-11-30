@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = "Log in";
+    var googleError = TempData["GoogleError"] as string;
+    if (Context.Request.Query["googleError"] == "true")
+    {
+        googleError = "Google sign-in was cancelled or could not be completed.";
+    }
 }
 
 <h1>Log in</h1>
@@ -18,10 +23,26 @@
         <input asp-for="Password" class="form-control" autocomplete="current-password" />
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
+    <div class="form-check mb-3">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label asp-for="RememberMe" class="form-check-label"></label>
+    </div>
     <button type="submit" class="btn btn-primary">Log in</button>
 </form>
 
+@if (!string.IsNullOrEmpty(googleError))
+{
+    <div class="alert alert-danger mt-3" role="alert">@googleError</div>
+}
+
+<form asp-controller="Account" asp-action="GoogleLogin" method="post" class="mt-3">
+    <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+    <button type="submit" class="btn btn-outline-primary">Continue with Google</button>
+</form>
+
+<p class="mt-3">Forgot your password? <a asp-action="ForgotPassword">Reset it</a></p>
 <p class="mt-3">Need an account? <a asp-action="Register">Register</a></p>
+
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

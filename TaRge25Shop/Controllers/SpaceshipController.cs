@@ -1,12 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using TaRge25Shop.Core.Dto;
-using TaRge25Shop.Models.Spaceship;
 using TaRge25Shop.Core.ServiceInterface;
 using TaRge25Shop.Data;
-using Microsoft.EntityFrameworkCore;
+using TaRge25Shop.Models.Spaceship;
 
 namespace TaRge25Shop.Controllers
 {
+    [Authorize]
     public class SpaceshipController : Controller
     {
         private readonly ISpaceshipServices _spaceshipServices;

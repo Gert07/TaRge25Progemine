@@ -1,10 +1,12 @@
-using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 using TaRge25Shop.Core.ServiceInterface;
 using TaRge25Shop.Models.Cocktail;
 
 namespace TaRge25Shop.Controllers
 {
+    [Authorize]
     public class CocktailController : Controller
     {
         private readonly ICocktailServices _cocktailServices;

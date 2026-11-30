@@ -4,6 +4,7 @@ using TaRge25Shop.Data;
 using Microsoft.EntityFrameworkCore;
 using TaRge25Shop.Core.Domain;
 using Microsoft.AspNetCore.Identity;
+using TaRge25Shop.Configuration;
 
 
 namespace TaRge25Shop
@@ -27,9 +28,27 @@ namespace TaRge25Shop
             builder.Services.AddHttpClient<ICocktailServices, CocktailServices>(client =>
                 client.Timeout = TimeSpan.FromSeconds(15));
 
-            builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                //see nõuab konto kinnitamist emailis
+                options.Lockout.AllowedForNewUsers = true;
+                //salasõna pikkus peab olema 3 tähemärki
+                options.Password.RequiredLength = 3;
+                //Maksimaalne ebaõnnestunud sisselogimise katsete arv enne konto lukustamist
+                options.Lockout.MaxFailedAccessAttempts = 3;
+                //konto lukustamise kestus (1 minut)
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1);
+                //vaikepakkuja asemel panime oma tokeni pakkuja sellele tasemele
+                options.Tokens.EmailConfirmationTokenProvider = "CustomEmailConfirmation";
+            })
                 .AddEntityFrameworkStores<TaRge25ShopContext>()
-                .AddDefaultTokenProviders();
+                .AddDefaultTokenProviders()
+                .AddTokenProvider<DataProtectorTokenProvider<ApplicationUser>>("CustomEmailConfirmation");
+
+            
+
+            builder.Services.AddAuthentication()
+                .AddGoogle(options => GoogleAuthenticationConfiguration.Configure(options, builder.Configuration));
 
             var app = builder.Build();
 

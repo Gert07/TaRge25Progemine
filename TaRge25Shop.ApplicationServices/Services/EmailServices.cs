@@ -63,7 +63,7 @@ namespace TaRge25Shop.ApplicationServices.Services
             email.Subject = dto.Subject;
             var builder = new BodyBuilder
             {
-                HtmlBody = $"{dto.Body} <br> Token: {dto.Token}"
+                HtmlBody = $"{dto.Body}"
             };
             foreach (var file in dto.Attachments)
             {

@@ -1,0 +1,28 @@
+@model bool
+@{
+    ViewData["Title"] = "Google account";
+}
+
+<h1>Google account</h1>
+<p>Manage Google sign-in for <strong>@User.Identity?.Name</strong>.</p>
+
+@if (TempData["GoogleError"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+@if (TempData["GoogleSuccess"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+
+@if (Model)
+{
+    <p>Google is connected. You can use Continue with Google on the login page.</p>
+}
+else
+{
+    <p>Connect your Google account to use it to sign in to this existing account.</p>
+    <form asp-controller="Account" asp-action="LinkGoogle" method="post">
+        <button type="submit" class="btn btn-outline-primary">Connect Google</button>
+    </form>
+}
